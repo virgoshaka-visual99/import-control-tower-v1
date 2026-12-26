@@ -1,0 +1,18 @@
+# Dependencies & Runtime
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# Sensitive Company Data (Data Privacy Policy)
+*.xlsx
+*.xls
+*.csv
+!data/mock_*.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
