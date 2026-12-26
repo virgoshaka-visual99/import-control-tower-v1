@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "project": "Import Control Tower - New Episode",
+    "department": "Pharma & Medical",
+    "note": "Mock Data Only - Never upload real pricing or vendor data to external AI platforms"
+  },
+  "master_catalog": [
+    {
+      "skuCode": "SKU-JP-001",
+      "vendorName": "Otsuka Pharma Supply (Mock)",
+      "originCountry": "Japan",
+      "productGroup": "Finished Goods",
+      "hsCode": "3004.90.99",
+      "mfnImportRatePct": 10,
+      "importPermit": "LPI (FDA)",
+      "defaultPrivilege": "JTEPA"
+    },
+    {
+      "skuCode": "SKU-CH-002",
+      "vendorName": "Zurich MedTech AG (Mock)",
+      "originCountry": "Switzerland",
+      "productGroup": "Med Devices",
+      "hsCode": "9018.39.90",
+      "mfnImportRatePct": 5,
+      "importPermit": "LPI (FDA)",
+      "defaultPrivilege": "Normal"
+    }
+  ]
+}
