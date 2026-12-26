@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPORT CONTROL TOWER — Pharma & Medical (New Episode)</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+</head>
+<body>
+
+  <!-- 1. WELCOME PORTAL (5 Central Roles — Role-Based Standard) -->
+  <section id="welcome-portal" class="portal-wrapper">
+    <div class="portal-left">
+      <div style="letter-spacing:2px;font-size:12px;color:#D4AF37;font-weight:700;">PHARMA & MEDICAL | THAI-JAPANESE STANDARD</div>
+      <h1 style="font-size:36px;margin:12px 0;">IMPORT CONTROL TOWER</h1>
+      <p style="font-size:16px;color:#CBD5E1;max-width:520px;line-height:1.6;">
+        New Episode Blueprint — ระบบบริหารจัดการและควบคุมงานนำเข้าแบบครบวงจรรายวัน
+        (Single Source of Truth • FTA 0% Error • Storage Cap ฿45,000/เดือน)
+      </p>
+    </div>
+    <div class="portal-right">
+      <div class="portal-card">
+        <h2 style="margin:0 0 6px 0;color:#0F1E36;">เลือกตำแหน่งผู้ปฏิบัติงาน (1-Click)</h2>
+        <p style="margin:0 0 16px 0;font-size:13px;color:#6B7280;">ฉบับส่วนกลาง (Role-Based Access Control)</p>
+        <div id="role-buttons-container"></div>
+        <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="window.ICT.UI_LOG.enterRole('Executive Preview')">
+          EXECUTIVE PREVIEW (Read-Only) →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MAIN WORKSPACE SHELL -->
+  <div id="main-workspace" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div style="font-weight:800;color:#0F1E36;font-size:15px;">IMPORT CONTROL TOWER</div>
+        <div style="font-size:12px;color:#6B7280;">Pharma & Medical (New Episode)</div>
+      </div>
+
+      <div style="border-top:1px solid #DDD3BA;padding-top:12px;">
+        <div style="font-size:11px;font-weight:700;color:#4D4120;margin-bottom:8px;">MODE FILTER (REAL-TIME)</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;" id="mode-filter-group">
+          <button class="btn-outline active" data-mode="ALL" onclick="window.ICT.UI_LOG.setModeFilter('ALL')">ALL</button>
+          <button class="btn-outline" data-mode="SEA" onclick="window.ICT.UI_LOG.setModeFilter('SEA')">SEA</button>
+          <button class="btn-outline" data-mode="AIR" onclick="window.ICT.UI_LOG.setModeFilter('AIR')">AIR</button>
+          <button class="btn-outline" data-mode="TRUCK" onclick="window.ICT.UI_LOG.setModeFilter('TRUCK')">TRUCK</button>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;border-top:1px solid #DDD3BA;padding-top:12px;">
+        <div style="font-size:11px;font-weight:700;color:#4D4120;margin-bottom:6px;">AUDIT POINT READINESS</div>
+        <div style="font-size:12px;color:#166534;">• 2-Way Sync: SharePoint Active</div>
+        <div style="font-size:12px;color:#4D4120;">• Manual FX Policy: Enforced</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <strong>Role:</strong> <span id="active-role-badge" class="badge-amber">-</span>
+          <button class="btn-outline" style="margin-left:8px;padding:4px 10px;font-size:12px;" onclick="window.ICT.UI_LOG.switchRole()">Switch Role</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="window.ICT.UI_DASH.togglePresentationMode()">Presentation Mode</button>
+          <button class="btn-outline edit-only" onclick="window.ICT.SYNC.exportJsonBackup()">Export Backup (.json)</button>
+          <button class="btn-primary edit-only" onclick="window.ICT.UI_LOG.openAddJobModal()">+ ADD JOB</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- SQCD Executive Summary Strip -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
+          <div style="background:#FAF8F3;border:1px solid #DDD3BA;border-radius:10px;padding:16px;">
+            <div style="font-size:12px;color:#6B7280;">ACTIVE SHIPMENTS</div>
+            <div id="kpi-total-shipments" style="font-size:26px;font-weight:800;color:#0F1E36;">0</div>
+          </div>
+          <div style="background:#FAF8F3;border:1px solid #DDD3BA;border-radius:10px;padding:16px;">
+            <div style="font-size:12px;color:#6B7280;">FTA COMPLIANCE (TARGET 0%)</div>
+            <div id="kpi-fta-errors" style="font-size:26px;font-weight:800;color:#166534;">-</div>
+          </div>
+          <div style="background:#FAF8F3;border:1px solid #DDD3BA;border-radius:10px;padding:16px;">
+            <div style="font-size:12px;color:#6B7280;">MONTHLY STORAGE CAP</div>
+            <div id="kpi-storage-total" style="font-size:26px;font-weight:800;color:#9A3412;">฿0 / ฿45,000</div>
+          </div>
+        </div>
+
+        <!-- Master Log Flat Table -->
+        <div style="background:#FAF8F3;border:1px solid #DDD3BA;border-radius:10px;overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+              <tr style="background:#4D4120;color:#FFFFFF;text-align:left;">
+                <th style="padding:10px;">Job_ID</th>
+                <th style="padding:10px;">PO / Invoice</th>
+                <th style="padding:10px;">Mode / Shipping</th>
+                <th style="padding:10px;">DELIVERY PLAN</th>
+                <th style="padding:10px;">Privilege (FTA)</th>
+                <th style="padding:10px;">SLA Status</th>
+                <th style="padding:10px;text-align:right;">Storage (THB)</th>
+                <th style="padding:10px;">Payment Status</th>
+                <th style="padding:10px;" class="edit-only">Action</th>
+              </tr>
+            </thead>
+            <tbody id="master-log-tbody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 3. ADD JOB MODAL -->
+  <div id="add-job-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;color:#0F1E36;">+ ADD NEW IMPORT JOB</h3>
+        <button class="btn-outline" onclick="window.ICT.UI_LOG.closeAddJobModal()">✕</button>
+      </div>
+      <form id="add-job-form" onsubmit="window.ICT.UI_LOG.submitAddJob(event)">
+        <div class="form-field" style="margin-bottom:12px;">
+          <label>Auto-Fill from Master Catalog (Optional)</label>
+          <select id="f-sku-preset" onchange="window.ICT.UI_LOG.applyMasterPreset(this.value)">
+            <option value="">-- เลือก SKU ตัวอย่างเพื่อกรอกอัตโนมัติ --</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><label>PO No *</label><input id="f-po" required placeholder="PO-45099" /></div>
+          <div class="form-field"><label>Invoice No *</label><input id="f-inv" required placeholder="INV-JP999" /></div>
+          <div class="form-field"><label>Invoice Date *</label><input id="f-inv-date" type="date" required /></div>
+          <div class="form-field"><label>Vendor Name *</label><input id="f-vendor" required placeholder="Vendor Name" /></div>
+          <div class="form-field"><label>Product Group</label><select id="f-product-group"></select></div>
+          <div class="form-field"><label>HS Code</label><input id="f-hs" placeholder="3004.90.99" /></div>
+          <div class="form-field"><label>MFN Rate (%)</label><input id="f-mfn" type="number" step="0.1" value="0" /></div>
+          <div class="form-field"><label>Import Permit</label><select id="f-permit"></select></div>
+          <div class="form-field"><label>Planned Privilege (FTA)</label><select id="f-priv"></select></div>
+          <div class="form-field"><label>Transport Mode</label><select id="f-mode"></select></div>
+          <div class="form-field"><label>Shipping</label><select id="f-shipping"></select></div>
+          <div class="form-field"><label>DELIVERY PLAN</label><select id="f-delivery"></select></div>
+          <div class="form-field"><label>Manual FX Rate</label><input id="f-fx" type="number" step="0.0001" value="1" /></div>
+          <div class="form-field"><label>Invoice Amount (FCY)</label><input id="f-fcy" type="number" step="0.01" value="0" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-outline" onclick="window.ICT.UI_LOG.closeAddJobModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Save Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Classic Script Loading (Zero CORS Error when opened directly via file:// on Company PC) -->
+  <script src="scripts/01_config.js"></script>
+  <script src="scripts/02_store.js"></script>
+  <script src="scripts/03_rules_engine.js"></script>
+  <script src="scripts/04_excel_sync.js"></script>
+  <script src="scripts/05_ui_portal_log.js"></script>
+  <script src="scripts/06_ui_dashboard.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      window.ICT.STORE.init();
+      window.ICT.UI_LOG.renderPortalButtons();
+    });
+  </script>
+</body>
+</html>
